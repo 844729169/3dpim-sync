@@ -3,9 +3,11 @@ set wait barrier design
 
 ## 同步指令说明
 
-依据 `sync_跨核修改.xlsx` 的“同步指令编码”子表，按 ID 0–11 分为 12 份独立文档。每份包含基本信息、指令编码、操作语义、寄存器布局、与标准 RISC-V（含 V 扩展）的差异及修改记录。
+自定义同步指令按 ID 0–11 分为 12 份独立文档。ID 0–4 已依据 `sync-core内.xlsx` 的“1. pipe内barrier”及“2. AICore内部，pipe间同步”两张表补全；ID 5–11 继续以 `sync_跨核修改.xlsx` 为来源。每份包含基本信息、指令编码、操作语义、寄存器布局、与标准 RISC-V（含 V 扩展）的差异及修改记录。
 
-当前版本为 v0.1。sync opcode=`0001011`（0x0B）；event/flag 为 5 位（0–31），group 为 6 位（0–63），pipe 为 4 位。Xt/rs1 为 64 位，索引位于指令 `[19:15]`；载荷布局见各指令文档。
+core 内文档更新至 v0.2，其余自定义指令文档保持 v0.1。sync opcode=`0001011`（0x0B）；event/flag 为 5 位（0–31），group 为 6 位（0–63），pipe 为 4 位。Xt/rs1 为 64 位，索引位于指令 `[19:15]`；载荷布局见各指令文档。新 core 内工作簿未重新分配 opcode 或定义 Xt 载荷，这两项沿用现有文档。
+
+核内场景的完整矩阵、使用示例及源表待确认项见 [AICore 内同步指令总览](docs/sync-isa/core_sync.md)。S / RTS 侧的标准 [FENCE](docs/sync-isa/fence.md) 单独说明，不占用自定义 sync ID。
 
 | ISA ID | 指令形式 | 文档 |
 | --- | --- | --- |
